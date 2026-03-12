@@ -1,0 +1,4 @@
+# Just initialize and print material table
+/control/verbose 2
+/run/verbose 2
+/run/initialize

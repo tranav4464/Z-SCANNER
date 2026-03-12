@@ -1,0 +1,282 @@
+# run_tomography.mac
+# Full tomography scan macro
+# The Z-Scanner - CERN BL4S 2026
+#
+# Per proposal Section 4: "phantom is mounted on a rotation stage and scanned over 60 angular positions"
+# Per proposal Section 6: "Expected Results... 10^4 tracks/voxel"
+#
+# This macro performs a complete tomographic scan with 60 projections at 6-degree increments.
+# It models the proton-enriched post-selection sample after the standard CERN T9 system.
+# NOTE: This is a long-running macro. Consider using run_production.mac for quick tests.
+
+# Minimal verbosity for production
+/control/verbose 0
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+
+# Model the fixed BL4S entrance trigger/PID material upstream of the DWC telescope
+/protonCT/det/setBeamlinePackageEnabled true
+
+# Initialize run manager
+/run/initialize
+
+# Set beam parameters for the post-selection proton T9 sample per proposal
+# Beam parameters per proposal
+# Momentum: 0.7 GeV/c, Spread: 1%
+# Divergence: 5 mrad
+# Spot: 30mm FWHM -> sigma = 12.74 mm
+/protonCT/gun/setMomentum 0.7 GeV
+/protonCT/gun/setMomentumSpread 0.01
+/protonCT/gun/setSpotSize 12.74 mm
+/protonCT/gun/setDivergence 5 mrad
+
+# Print progress every 5000 events
+/run/printProgress 5000
+
+# 60 angular projections at 6-degree increments
+# Per proposal: "60 angular positions"
+# Using 10,000 protons per projection for >5σ statistical significance
+
+# Projection 0
+/protonCT/det/setPhantomAngle 0 deg
+/run/beamOn 10000
+
+# Projection 1
+/protonCT/det/setPhantomAngle 6 deg
+/run/beamOn 10000
+
+# Projection 2
+/protonCT/det/setPhantomAngle 12 deg
+/run/beamOn 10000
+
+# Projection 3
+/protonCT/det/setPhantomAngle 18 deg
+/run/beamOn 10000
+
+# Projection 4
+/protonCT/det/setPhantomAngle 24 deg
+/run/beamOn 10000
+
+# Projection 5
+/protonCT/det/setPhantomAngle 30 deg
+/run/beamOn 10000
+
+# Projection 6
+/protonCT/det/setPhantomAngle 36 deg
+/run/beamOn 10000
+
+# Projection 7
+/protonCT/det/setPhantomAngle 42 deg
+/run/beamOn 10000
+
+# Projection 8
+/protonCT/det/setPhantomAngle 48 deg
+/run/beamOn 10000
+
+# Projection 9
+/protonCT/det/setPhantomAngle 54 deg
+/run/beamOn 10000
+
+# Projection 10
+/protonCT/det/setPhantomAngle 60 deg
+/run/beamOn 10000
+
+# Projection 11
+/protonCT/det/setPhantomAngle 66 deg
+/run/beamOn 10000
+
+# Projection 12
+/protonCT/det/setPhantomAngle 72 deg
+/run/beamOn 10000
+
+# Projection 13
+/protonCT/det/setPhantomAngle 78 deg
+/run/beamOn 10000
+
+# Projection 14
+/protonCT/det/setPhantomAngle 84 deg
+/run/beamOn 10000
+
+# Projection 15
+/protonCT/det/setPhantomAngle 90 deg
+/run/beamOn 10000
+
+# Projection 16
+/protonCT/det/setPhantomAngle 96 deg
+/run/beamOn 10000
+
+# Projection 17
+/protonCT/det/setPhantomAngle 102 deg
+/run/beamOn 10000
+
+# Projection 18
+/protonCT/det/setPhantomAngle 108 deg
+/run/beamOn 10000
+
+# Projection 19
+/protonCT/det/setPhantomAngle 114 deg
+/run/beamOn 10000
+
+# Projection 20
+/protonCT/det/setPhantomAngle 120 deg
+/run/beamOn 10000
+
+# Projection 21
+/protonCT/det/setPhantomAngle 126 deg
+/run/beamOn 10000
+
+# Projection 22
+/protonCT/det/setPhantomAngle 132 deg
+/run/beamOn 10000
+
+# Projection 23
+/protonCT/det/setPhantomAngle 138 deg
+/run/beamOn 10000
+
+# Projection 24
+/protonCT/det/setPhantomAngle 144 deg
+/run/beamOn 10000
+
+# Projection 25
+/protonCT/det/setPhantomAngle 150 deg
+/run/beamOn 10000
+
+# Projection 26
+/protonCT/det/setPhantomAngle 156 deg
+/run/beamOn 10000
+
+# Projection 27
+/protonCT/det/setPhantomAngle 162 deg
+/run/beamOn 10000
+
+# Projection 28
+/protonCT/det/setPhantomAngle 168 deg
+/run/beamOn 10000
+
+# Projection 29
+/protonCT/det/setPhantomAngle 174 deg
+/run/beamOn 10000
+
+# Projection 30
+/protonCT/det/setPhantomAngle 180 deg
+/run/beamOn 10000
+
+# Projection 31
+/protonCT/det/setPhantomAngle 186 deg
+/run/beamOn 10000
+
+# Projection 32
+/protonCT/det/setPhantomAngle 192 deg
+/run/beamOn 10000
+
+# Projection 33
+/protonCT/det/setPhantomAngle 198 deg
+/run/beamOn 10000
+
+# Projection 34
+/protonCT/det/setPhantomAngle 204 deg
+/run/beamOn 10000
+
+# Projection 35
+/protonCT/det/setPhantomAngle 210 deg
+/run/beamOn 10000
+
+# Projection 36
+/protonCT/det/setPhantomAngle 216 deg
+/run/beamOn 10000
+
+# Projection 37
+/protonCT/det/setPhantomAngle 222 deg
+/run/beamOn 10000
+
+# Projection 38
+/protonCT/det/setPhantomAngle 228 deg
+/run/beamOn 10000
+
+# Projection 39
+/protonCT/det/setPhantomAngle 234 deg
+/run/beamOn 10000
+
+# Projection 40
+/protonCT/det/setPhantomAngle 240 deg
+/run/beamOn 10000
+
+# Projection 41
+/protonCT/det/setPhantomAngle 246 deg
+/run/beamOn 10000
+
+# Projection 42
+/protonCT/det/setPhantomAngle 252 deg
+/run/beamOn 10000
+
+# Projection 43
+/protonCT/det/setPhantomAngle 258 deg
+/run/beamOn 10000
+
+# Projection 44
+/protonCT/det/setPhantomAngle 264 deg
+/run/beamOn 10000
+
+# Projection 45
+/protonCT/det/setPhantomAngle 270 deg
+/run/beamOn 10000
+
+# Projection 46
+/protonCT/det/setPhantomAngle 276 deg
+/run/beamOn 10000
+
+# Projection 47
+/protonCT/det/setPhantomAngle 282 deg
+/run/beamOn 10000
+
+# Projection 48
+/protonCT/det/setPhantomAngle 288 deg
+/run/beamOn 10000
+
+# Projection 49
+/protonCT/det/setPhantomAngle 294 deg
+/run/beamOn 10000
+
+# Projection 50
+/protonCT/det/setPhantomAngle 300 deg
+/run/beamOn 10000
+
+# Projection 51
+/protonCT/det/setPhantomAngle 306 deg
+/run/beamOn 10000
+
+# Projection 52
+/protonCT/det/setPhantomAngle 312 deg
+/run/beamOn 10000
+
+# Projection 53
+/protonCT/det/setPhantomAngle 318 deg
+/run/beamOn 10000
+
+# Projection 54
+/protonCT/det/setPhantomAngle 324 deg
+/run/beamOn 10000
+
+# Projection 55
+/protonCT/det/setPhantomAngle 330 deg
+/run/beamOn 10000
+
+# Projection 56
+/protonCT/det/setPhantomAngle 336 deg
+/run/beamOn 10000
+
+# Projection 57
+/protonCT/det/setPhantomAngle 342 deg
+/run/beamOn 10000
+
+# Projection 58
+/protonCT/det/setPhantomAngle 348 deg
+/run/beamOn 10000
+
+# Projection 59
+/protonCT/det/setPhantomAngle 354 deg
+/run/beamOn 10000
+
+# End of tomography scan
+# Total: 60 projections × 10,000 protons = 600,000 events

@@ -1,0 +1,31 @@
+# Mode A: Single-threaded run to avoid CSV corruption
+# 100,000 events at angle 0
+
+/control/verbose 0
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+# FORCE SINGLE-THREADED MODE
+/run/numberOfThreads 1
+
+# Model the fixed BL4S entrance trigger/PID material upstream of the DWC telescope
+/protonCT/det/setBeamlinePackageEnabled true
+
+# Initialize
+/run/initialize
+
+# Beam parameters
+/protonCT/gun/setMomentum 0.7 GeV
+/protonCT/gun/setMomentumSpread 0.01
+/protonCT/gun/setDivergence 5.0 mrad
+/protonCT/gun/setSpotSize 12.74 mm
+
+# Set phantom angle
+/protonCT/det/setPhantomAngle 0 deg
+
+# Progress updates
+/run/printProgress 10000
+
+# Run 100,000 events (single-threaded, will take longer but no corruption)
+/run/beamOn 100000

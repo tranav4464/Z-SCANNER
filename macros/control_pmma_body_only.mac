@@ -1,0 +1,53 @@
+# ============================================================================
+# CONTROL RUN - PMMA Body Only (No Inserts)
+# ============================================================================
+# Baseline measurement: homogeneous PMMA phantom with no inserts.
+# Establishes the reference scattering distribution for the PMMA body,
+# free from any edge effects at insert boundaries.
+#
+# This is distinct from calibration.mac (which has NO phantom at all).
+# Here the PMMA cylinder is present but all inserts are disabled,
+# so protons scatter through pure PMMA.
+# ============================================================================
+
+# Verbosity settings
+/control/verbose 0
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+# ============================================================================
+# CONFIGURE SIMPLIFIED GEOMETRY: PMMA body, no inserts
+# ============================================================================
+/protonCT/det/setPhantomEnabled true
+/protonCT/det/setBeamlinePackageEnabled true
+/protonCT/det/setInsertEnabled PVC false
+/protonCT/det/setInsertEnabled PEEK false
+/protonCT/det/setInsertEnabled Al false
+/protonCT/det/setInsertEnabled PMMA false
+
+# Initialize
+/run/initialize
+
+# ============================================================================
+# BEAM PARAMETERS (identical to full-phantom experiment)
+# ============================================================================
+/protonCT/gun/setMomentum 0.7 GeV
+/protonCT/gun/setMomentumSpread 0.01
+/protonCT/gun/setDivergence 5.0 mrad
+/protonCT/gun/setSpotSize 12.74 mm
+
+# ============================================================================
+# DATA COLLECTION
+# ============================================================================
+/run/printProgress 10000
+/run/beamOn 100000
+
+# ============================================================================
+# VALIDATION PROTOCOL
+# ============================================================================
+# This provides:
+# 1. Pure PMMA scattering baseline (no insert edge effects)
+# 2. Reference for differential measurements: sigma^2_material - sigma^2_PMMA
+# 3. Verify that the PMMA body region in the full-phantom run matches
+#    this homogeneous PMMA measurement (tests for stray scattering)

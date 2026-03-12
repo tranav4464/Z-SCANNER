@@ -1,0 +1,18 @@
+# ============================================================================
+# Initialization macro for visualization
+# ============================================================================
+
+# Setup visualization
+/control/execute macros/vis.mac
+
+# Start interactive session
+/control/verbose 2
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+# Print geometry information
+/run/initialize
+
+# Run a few events for visualization
+/run/beamOn 10

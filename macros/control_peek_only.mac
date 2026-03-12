@@ -1,0 +1,56 @@
+# ============================================================================
+# CONTROL RUN - PEEK Insert Only (Simplified Geometry)
+# ============================================================================
+# Companion to control_pvc_only.mac. Validates PEEK scattering properties
+# in isolation, then compares PVC-only vs PEEK-only scattering contrast
+# to the full-phantom truth-tagged contrast.
+#
+# PEEK (C19H12O3, Z <= 8 only) is the WEPL-degenerate partner to PVC:
+#   - WEPL contrast: < 0.2% (degenerate)
+#   - X0 ratio: 1.73 (large scattering contrast)
+# ============================================================================
+
+# Verbosity settings
+/control/verbose 0
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+# ============================================================================
+# CONFIGURE SIMPLIFIED GEOMETRY: PEEK only
+# ============================================================================
+/protonCT/det/setPhantomEnabled true
+/protonCT/det/setBeamlinePackageEnabled true
+/protonCT/det/setInsertEnabled PVC false
+/protonCT/det/setInsertEnabled PEEK true
+/protonCT/det/setInsertEnabled Al false
+/protonCT/det/setInsertEnabled PMMA false
+
+# Set phantom to 0 degrees (PEEK at -x)
+/protonCT/det/setPhantomAngle 0 deg
+
+# Initialize
+/run/initialize
+
+# ============================================================================
+# BEAM PARAMETERS (identical to full-phantom experiment)
+# ============================================================================
+/protonCT/gun/setMomentum 0.7 GeV
+/protonCT/gun/setMomentumSpread 0.01
+/protonCT/gun/setDivergence 5.0 mrad
+/protonCT/gun/setSpotSize 12.74 mm
+
+# ============================================================================
+# DATA COLLECTION
+# ============================================================================
+/run/printProgress 10000
+/run/beamOn 100000
+
+# ============================================================================
+# VALIDATION PROTOCOL
+# ============================================================================
+# Compare PEEK-only scattering RMS to:
+# 1. Full-phantom truth-tagged PEEK RMS
+# 2. Position-binned PEEK RMS from full-phantom run
+# Then compare (PVC-only RMS)^2 - (PEEK-only RMS)^2 to full-phantom
+# variance difference — this is the core control measurement.

@@ -1,0 +1,62 @@
+# ========================
+# Build artifacts
+# ========================
+build/
+
+# ========================
+# Python virtual environment
+# ========================
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# ========================
+# IDE / Editor settings
+# ========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ========================
+# Geant4 / CMake generated
+# ========================
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.vcxproj
+*.vcxproj.filters
+*.sln
+
+# ========================
+# Simulation output data
+# ========================
+*.csv
+*.dat
+
+# ========================
+# LaTeX (entire directory)
+# ========================
+latex/
+
+# ========================
+# Deprecated / scratch files
+# ========================
+analysis/deprecated/
+
+# ========================
+# OS generated files
+# ========================
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# ========================
+# Misc
+# ========================
+*.tmp
+*.bak
+*.log

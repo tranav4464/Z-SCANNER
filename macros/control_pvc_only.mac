@@ -1,0 +1,60 @@
+# ============================================================================
+# CONTROL RUN - PVC Insert Only (Simplified Geometry)
+# ============================================================================
+# Addresses reviewer recommendation (G. Quast, KIT):
+# "I would strongly recommend to foresee control measurements with a
+#  simplified geometry, e.g. with only one probe at a time in the beam,
+#  in order to verify your assumptions about the scattering properties
+#  of the target material."
+#
+# This macro runs with ONLY the PVC insert in the PMMA phantom body.
+# All other inserts are disabled (filled with PMMA body material).
+# The resulting scattering distribution should match the truth-tagged
+# PVC distribution from the full-phantom run within statistical
+# uncertainty, validating absence of cross-talk.
+# ============================================================================
+
+# Verbosity settings
+/control/verbose 0
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+# ============================================================================
+# CONFIGURE SIMPLIFIED GEOMETRY: PVC only
+# ============================================================================
+/protonCT/det/setPhantomEnabled true
+/protonCT/det/setBeamlinePackageEnabled true
+/protonCT/det/setInsertEnabled PVC true
+/protonCT/det/setInsertEnabled PEEK false
+/protonCT/det/setInsertEnabled Al false
+/protonCT/det/setInsertEnabled PMMA false
+
+# Set phantom to 0 degrees (PVC at +x)
+/protonCT/det/setPhantomAngle 0 deg
+
+# Initialize
+/run/initialize
+
+# ============================================================================
+# BEAM PARAMETERS (identical to full-phantom experiment)
+# ============================================================================
+/protonCT/gun/setMomentum 0.7 GeV
+/protonCT/gun/setMomentumSpread 0.01
+/protonCT/gun/setDivergence 5.0 mrad
+/protonCT/gun/setSpotSize 12.74 mm
+
+# ============================================================================
+# DATA COLLECTION
+# ============================================================================
+/run/printProgress 10000
+/run/beamOn 100000
+
+# ============================================================================
+# VALIDATION PROTOCOL
+# ============================================================================
+# Compare to full-phantom run:
+# 1. PVC scattering RMS: should agree within ~2% (statistical)
+# 2. PVC WEPL: should be identical
+# 3. PMMA body scattering: baseline reference
+# Any disagreement indicates cross-talk or systematic bias.

@@ -1,0 +1,21 @@
+# run_quick_test.mac
+# Quick test macro - 100 protons only
+# The Z-Scanner - CERN BL4S 2026
+#
+# Use this for quick geometry/physics checks
+# Beam parameters are hard-coded: 0.7 GeV/c, 5 mrad divergence, 1% dp/p
+
+# Verbose for debugging
+/control/verbose 2
+/run/verbose 2
+/event/verbose 0
+/tracking/verbose 0
+
+# Run just 1000 protons
+# Force single thread to avoid CSV corruption
+/protonCT/det/setPhantomEnabled true
+/protonCT/det/setBeamlinePackageEnabled true
+/run/numberOfThreads 1
+/run/initialize
+
+/run/beamOn 1000

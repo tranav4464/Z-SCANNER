@@ -1,0 +1,71 @@
+# ============================================================================
+# CALIBRATION RUN - Empty Target (Air)
+# ============================================================================
+# This macro models straight post-selection proton tracks after the standard
+# CERN T9 beamline tuning and PID chain.
+# From proposal:
+# "We perform straight-track calibration runs without the phantom to 
+#  calculate translational and rotational offsets for every tracker plane, 
+#  applying flat-field normalization for beam profile."
+#
+# This macro runs with no phantom (air only) to characterize:
+# - Detector alignment
+# - Beam profile
+# - Background scattering from air and detector material
+# ============================================================================
+
+# Verbosity settings
+/control/verbose 0
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+# ============================================================================
+# DISABLE PHANTOM FOR EMPTY-TARGET CALIBRATION
+# ============================================================================
+# This is the key difference from experiment runs: phantom is removed
+# to measure baseline scattering from air and detector material only.
+
+/protonCT/det/setPhantomEnabled false
+
+# Keep the fixed BL4S entrance trigger/PID material enabled: it is part of the
+# common delivered-beam condition measured by the empty-target calibration.
+/protonCT/det/setBeamlinePackageEnabled true
+
+# Initialize (after phantom disabled)
+/run/initialize
+
+# ============================================================================
+# BEAM PARAMETERS (same as experiment)
+# ============================================================================
+
+/protonCT/gun/setMomentum 0.7 GeV
+/protonCT/gun/setMomentumSpread 0.01
+/protonCT/gun/setDivergence 5.0 mrad
+/protonCT/gun/setSpotSize 12.74 mm
+
+# ============================================================================
+# CALIBRATION DATA COLLECTION
+# Collect straight tracks for alignment determination
+# ============================================================================
+
+/run/printProgress 10000
+
+# Run 50,000 calibration events with no phantom
+# Material will be recorded as "Unknown" (no phantom volumes to intersect)
+/run/beamOn 50000
+
+# ============================================================================
+# CALIBRATION OUTPUTS
+# ============================================================================
+# From this data, calculate:
+# 1. Mean beam position at each tracker plane -> alignment offsets
+# 2. Angular distribution without scatterer -> beam divergence verification
+# 3. Beam profile (x,y distribution) -> flat-field correction
+# 4. Baseline scattering variance (sigma^2_air) for differential analysis
+# 
+# "Alignment is monitored periodically during rotation using empty-target 
+#  reference tracks."
+#
+# "Only differential variance (material minus empty beam) is interpreted."
+# ============================================================================

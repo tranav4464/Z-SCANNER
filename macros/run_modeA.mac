@@ -1,0 +1,67 @@
+# ============================================================================
+# Mode A: Core Experiment - Tracking Only
+# ============================================================================
+# This macro models the proton-enriched post-selection sample expected
+# after the standard CERN T9 beamline tuning and PID chain.
+# From proposal:
+# "Mode A: The Core Experiment
+#  - Track protons before and after the phantom
+#  - Measure how much PVC and PEEK scatter differently
+#  - Compare both to a PMMA reference to cancel systematics
+#  - PVC/PEEK are WEPL-degenerate (< 0.2% contrast) but scatter differently
+#  - Success: statistically significant separation between PVC and PEEK"
+# ============================================================================
+
+# Verbosity settings
+/control/verbose 0
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+# Model the fixed BL4S entrance trigger/PID material upstream of the DWC telescope
+/protonCT/det/setBeamlinePackageEnabled true
+
+# Initialize
+/run/initialize
+
+# ============================================================================
+# BEAM PARAMETERS (from proposal)
+# The raw T9 beam is mixed; these runs start from the post-selection proton sample.
+# ============================================================================
+# Momentum: 0.7 GeV/c
+# Momentum spread: 1% (Gaussian)
+# Divergence: 5 mrad
+# Spot size: 30 mm Gaussian FWHM -> sigma = 12.74 mm
+# ============================================================================
+
+/protonCT/gun/setMomentum 0.7 GeV
+/protonCT/gun/setMomentumSpread 0.01
+/protonCT/gun/setDivergence 5.0 mrad
+/protonCT/gun/setSpotSize 12.74 mm
+
+# ============================================================================
+# SINGLE ANGLE DATA COLLECTION
+# From proposal: "we require >10^5 tracks"
+# Run 100,000 events for statistical significance
+# ============================================================================
+
+# Set phantom angle to 0 degrees (initial position)
+/protonCT/det/setPhantomAngle 0 deg
+
+# Print run information
+/run/printProgress 10000
+
+# Run the simulation
+# For Mode A, we collect 100,000 proton tracks
+/run/beamOn 100000
+
+# ============================================================================
+# OUTPUT
+# ============================================================================
+# Data is saved to protonct_run0.csv with columns:
+# EventID, Up1_X/Y/Z, Up2_X/Y/Z, Down1_X/Y/Z, Down2_X/Y/Z,
+# ScatterAngle_mrad, ThetaX_mrad, ThetaY_mrad,
+# EntryEnergy_MeV, ExitEnergy_MeV,
+# Material, NuclearInteraction, PhantomAngle_deg, DCA_mm
+# (WEPL is NOT written by simulation; computed by notebook from entry/exit energy)
+# ============================================================================

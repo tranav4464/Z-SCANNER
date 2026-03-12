@@ -1,0 +1,58 @@
+# ============================================================================
+# Mode B: Simulation Extension - Tracking + Energy-Loss Truth
+# ============================================================================
+# From proposal:
+# "Mode B: The Full Picture
+#  - Compare scattering with simulation-side energy-loss information
+#  - Build two images: one from energy loss (what X-rays see),
+#    one from scattering (what protons see)
+#  - Success: side-by-side images showing the same phantom looks 
+#    different to each method"
+# ============================================================================
+
+# Verbosity settings
+/control/verbose 0
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+# Model the fixed BL4S entrance trigger/PID material upstream of the DWC telescope
+/protonCT/det/setBeamlinePackageEnabled true
+
+# Initialize
+/run/initialize
+
+# ============================================================================
+# BEAM PARAMETERS (from proposal)
+# ============================================================================
+
+/protonCT/gun/setMomentum 0.7 GeV
+/protonCT/gun/setMomentumSpread 0.01
+/protonCT/gun/setDivergence 5.0 mrad
+/protonCT/gun/setSpotSize 12.74 mm
+
+# ============================================================================
+# FULL DATA COLLECTION WITH ENERGY-LOSS SUPPORT INFORMATION
+# Mode B uses simulation-side entry/exit energies for WEPL comparison.
+# It is not a separate stock BL4S range-detector configuration.
+# ============================================================================
+
+# Set phantom angle to 0 degrees
+/protonCT/det/setPhantomAngle 0 deg
+
+# Print run information
+/run/printProgress 10000
+
+# Run with sufficient statistics for both scattering and WEPL analysis
+/run/beamOn 100000
+
+# ============================================================================
+# EXPECTED RESULTS (from proposal)
+# ============================================================================
+# "In the 2D phase space of WEPL (density) versus scattering angle, 
+#  PVC and PEEK overlap completely on the horizontal axis but 
+#  separate cleanly on the vertical axis."
+#
+# Density Image: PVC and PEEK appear identical (same gray)
+# Scattering Image: PVC, PEEK, and aluminum show distinct nuclear fingerprints
+# ============================================================================
